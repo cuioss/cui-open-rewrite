@@ -3,6 +3,7 @@
 == Status
 
 image:https://github.com/cuioss/cui-open-rewrite/actions/workflows/maven.yml/badge.svg[Java CI with Maven,link=https://github.com/cuioss/cui-open-rewrite/actions/workflows/maven.yml]
+image:https://img.shields.io/badge/Java-25-ed8b00[Java 25,link=https://openjdk.org/projects/jdk/25/]
 image:http://img.shields.io/:license-apache-blue.svg[License,link=http://www.apache.org/licenses/LICENSE-2.0.html]
 image:https://img.shields.io/maven-central/v/de.cuioss.rewrite/cui-open-rewrite.svg?label=Maven%20Central["Maven Central", link="https://central.sonatype.com/artifact/de.cuioss.rewrite/cui-open-rewrite"]
 
@@ -20,7 +21,7 @@ Custom OpenRewrite recipes for CUI-OSS projects that enforce specific code forma
 
 === Requirements
 
-The recipes run on both JDK 21 and JDK 25. On JDK 21 the `rewrite-java-21` parser is used; on JDK 25 the `rewrite-java-25` parser is activated automatically via the `java25-parser` Maven profile.
+The recipes require JDK 25 or newer and use the `rewrite-java-25` parser.
 
 === Maven Coordinates
 

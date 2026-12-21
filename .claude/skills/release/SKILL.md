@@ -31,7 +31,7 @@ correct `project.yml` change; the reusable `cuioss-organization` release workflo
 creation, and — because `pages.deploy-at-release: true` — the documentation pages deploy.
 
 Observed timings (use these as the basis for the waits below):
-- PR gating check: **Maven Build ~4–7 min** (matrix over Java 21 + 25). This is a Java
+- PR gating check: **Maven Build ~4–7 min** (matrix over Java 25 + 27). This is a Java
   library with no integration/e2e suites, so a full green PR is typically **~5–8 min**.
 - Release workflow itself: **~6 min**, but Maven Central propagation, the GitHub release
   publish, and the pages deploy can lag → allow **up to ~30 min** before treating it as
@@ -210,7 +210,7 @@ gh release edit <version> --repo cuioss/cui-open-rewrite --notes-file .plan/temp
      `InvalidExceptionUsageRecipe`), recipe-matching/visitor logic, suppression handling
    - `### API & Code Quality` — public-API changes, refactors, cleanup, and standards work
    - `### Testing & Standards` — recipe test coverage, `RewriteTest` fixtures, CI matrix
-     (e.g. rewrite-java-21/25 parser adoption)
+     (e.g. rewrite-java-25 parser adoption)
    - `### Documentation`
    Adapt theme headings to the actual PRs; omit empty sections.
 3. **Dependency Updates** — group by type with `###` subheadings (cui-open-rewrite is
