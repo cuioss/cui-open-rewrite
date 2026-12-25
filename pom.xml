@@ -31,7 +31,20 @@
     <properties>
         <maven.jar.plugin.automatic.module.name>de.cuioss.rewrite</maven.jar.plugin.automatic.module.name>
         <version.openrewrite>8.90.4</version.openrewrite>
+        <!-- OpenRewrite brings 2.21.6, which has known vulnerabilities -->
+        <version.jackson>2.21.7</version.jackson>
     </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${version.jackson}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
         <!-- OpenRewrite Core -->
         <dependency>
