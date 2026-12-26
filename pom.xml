@@ -29,6 +29,8 @@
         <system>GitHub Issues</system>
     </issueManagement>
     <properties>
+        <!-- OpenSSF Scorecard finds the SonarCloud analysis only by this entry in the own pom -->
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <maven.jar.plugin.automatic.module.name>de.cuioss.rewrite</maven.jar.plugin.automatic.module.name>
         <version.openrewrite>8.90.4</version.openrewrite>
         <!-- OpenRewrite brings 2.21.6, which has known vulnerabilities -->
