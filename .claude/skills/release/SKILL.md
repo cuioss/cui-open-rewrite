@@ -25,6 +25,10 @@ on:
   workflow_dispatch:
 ```
 
+Merging the PR publishes only when `release.current-version` changed and no tag for that version
+exists; the central guard refuses every other `project.yml` change. A `workflow_dispatch` run has no
+such guard and always publishes.
+
 So this skill never runs Maven release goals by hand. Its job is to produce and merge the
 correct `project.yml` change; the reusable `cuioss-organization` release workflow
 (`reusable-maven-release.yml`) does the tagging, Maven Central deploy, GitHub release
@@ -84,9 +88,7 @@ git checkout main && git pull --ff-only origin main
 
 ### Step 4 — Create the release branch
 
-Branch name uses the `release/` prefix (required — the Maven CI workflow only triggers on
-`main`, `feature/*`, `fix/*`, `chore/*`, `release/*`, `dependabot/**`; other prefixes skip
-the `build` check and block auto-merge):
+Branch name uses the `release/` prefix:
 
 ```bash
 git checkout -b release/release_<version>
@@ -138,9 +140,9 @@ If using a scheduled/loop wait, poll roughly every couple of minutes up to ~8 mi
 
 - If a check fails, read the failing run's log (`gh run view <id> --log-failed`), fix the
   cause on the branch, push, and re-wait. **Never** merge a red PR.
-- The `skip-bot-review` label suppresses the automated bot review, so no Gemini comments
+- The `skip-bot-review` label suppresses the automated bot review, so no bot comments
   are expected. If a human nonetheless leaves comments (`gh pr view <pr#> --comments`),
-  address them on the branch per the repo's PR-comment protocol in `CLAUDE.md`: reply to and
+  address them on the branch per the repo's review-comment rules in `AGENTS.md`: reply to and
   resolve every comment; ask the user when uncertain.
 - Re-run Step 7 after any push.
 
@@ -276,9 +278,7 @@ dependency PRs were collapsed/removed during note reformatting.
 
 - The release is triggered by **merging a `.github/project.yml` change** — never hand-run
   Maven release goals.
-- The release PR **must** use the `release/` branch prefix (or another CI-accepted prefix)
-  or the build check skips and auto-merge is blocked. This skill and the releases it cuts
-  share the `release/` branch prefix.
+- Name the release branch `release/release_<version>`.
 - The release PR **must** carry the `skip-bot-review` label — create it if it does not exist,
   then apply it at PR creation.
 - Never merge a red PR; fix and re-wait.
