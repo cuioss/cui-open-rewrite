@@ -34,7 +34,7 @@
         <maven.jar.plugin.automatic.module.name>de.cuioss.rewrite</maven.jar.plugin.automatic.module.name>
         <version.openrewrite>8.90.4</version.openrewrite>
         <!-- OpenRewrite brings 2.21.6, which has known vulnerabilities -->
-        <version.jackson>2.21.7</version.jackson>
+        <version.jackson>2.23.1</version.jackson>
     </properties>
     <dependencyManagement>
         <dependencies>
